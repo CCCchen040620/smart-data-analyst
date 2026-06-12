@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能数据分析助手</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <h1>🧠 智能数据分析助手</h1>
+            <p class="subtitle">上传 Excel/CSV 文件，用自然语言完成数据分析</p>
+        </header>
+
+        <!-- 文件上传区域 -->
+        <div class="upload-section" id="uploadSection">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📁</div>
+                <p>拖拽文件到此处，或点击选择文件</p>
+                <p class="upload-hint">支持 CSV、Excel (.xlsx/.xls) 格式，最大 16MB</p>
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">选择文件</button>
+            </div>
+            <div class="upload-status" id="uploadStatus" style="display:none;">
+                <span id="uploadStatusText"></span>
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <!-- 数据摘要 -->
+        <div class="data-summary" id="dataSummary" style="display:none;">
+            <div class="summary-header">
+                <h3>📊 数据概览：<span id="dataFilename"></span></h3>
+                <button class="btn btn-small" onclick="resetData()">重新上传</button>
+            </div>
+            <div class="summary-grid" id="summaryGrid"></div>
+        </div>
+
+        <!-- 聊天区域 -->
+        <div class="chat-section" id="chatSection" style="display:none;">
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="chat-input-area">
+                <div class="quick-questions">
+                    <span class="quick-label">快捷提问：</span>
+                    <button class="btn btn-quick" onclick="sendQuick('请统计各列的缺失值情况，并给出数据清洗建议')">数据质量检查</button>
+                    <button class="btn btn-quick" onclick="sendQuick('请对数值列进行描述性统计分析（均值、中位数、标准差等）')">描述性统计</button>
+                    <button class="btn btn-quick" onclick="sendQuick('请画出各数值列的分布直方图')">分布可视化</button>
+                    <button class="btn btn-quick" onclick="sendQuick('请找出数据中的异常值')">异常值检测</button>
+                </div>
+                <div class="input-row">
+                    <textarea id="chatInput" placeholder="输入你的数据分析问题..." rows="2"></textarea>
+                    <button class="btn btn-send" id="sendBtn" onclick="sendQuery()">发送</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by DeepSeek · 基于大模型的数据分析工具</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
